@@ -2,11 +2,11 @@
   <defs>
     <clipPath id="rt-clip"><rect width="920" height="290" rx="6"/></clipPath>
     <pattern id="rt-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#00f0ff" stroke-width="0.5" opacity="0.08"/>
-      <circle cx="0" cy="0" r="1" fill="#00f0ff" opacity="0.2"/>
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#ffffff" stroke-width="0.5" opacity="0.035"/>
+      <circle cx="0" cy="0" r="0.9" fill="#00d4ff" opacity="0.14"/>
     </pattern>
     <filter id="rt-glow" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
@@ -16,157 +16,143 @@
     .mono { font-family: 'Consolas', 'Lucida Console', 'Courier New', monospace; }
 
     .flow-line {
-      stroke-dasharray: 8 8;
-      stroke-dashoffset: 64;
-      animation: dash-flow 2.4s linear infinite;
+      stroke-dasharray: 8 10;
+      stroke-dashoffset: 72;
+      animation: dash-flow 2.8s linear infinite;
     }
-    .core-pulse { animation: cpulse 2.2s ease-in-out infinite alternate; }
-    .node-blink { animation: nblink 3s ease-in-out infinite alternate; }
+    .core-pulse { animation: cpulse 2.6s ease-in-out infinite alternate; }
 
-    @keyframes dash-flow {
-      to { stroke-dashoffset: 0; }
-    }
-    @keyframes cpulse {
-      0% { opacity: 0.7; }
-      100% { opacity: 1; }
-    }
-    @keyframes nblink {
-      0% { opacity: 0.82; }
-      100% { opacity: 1; }
-    }
+    @keyframes dash-flow { to { stroke-dashoffset: 0; } }
+    @keyframes cpulse { 0% { opacity: 0.72; } 100% { opacity: 1; } }
   </style>
 
   <g clip-path="url(#rt-clip)">
-    <rect width="920" height="290" fill="#08080f"/>
+    <rect width="920" height="290" fill="#06070a"/>
     <rect width="920" height="290" fill="url(#rt-grid)"/>
 
-    <!-- Top Watch Dogs 2 Research App Bar -->
-    <rect x="0" y="0" width="920" height="30" fill="#11111e"/>
-    <line x1="0" y1="30" x2="920" y2="30" stroke="#282844" stroke-width="1.5"/>
-    <rect x="0" y="29" width="240" height="2" fill="#00f0ff"/>
-    <text x="16" y="19.5" class="mono" font-size="10.5" font-weight="bold" fill="#00f0ff" letter-spacing="1.2">DEDSEC_APP // RESEARCH_SKILL_TREE</text>
-    <text x="904" y="19.5" class="mono" font-size="10" font-weight="bold" fill="#39ff14" text-anchor="end">KEY_DATA: 16/16 UNLOCKED</text>
+    <!-- Top Research App Bar -->
+    <rect x="0" y="0" width="920" height="30" fill="#0e1017"/>
+    <line x1="0" y1="30" x2="920" y2="30" stroke="#202533" stroke-width="1.5"/>
+    <rect x="0" y="29" width="210" height="1.5" fill="#00d4ff" opacity="0.7"/>
+    <text x="16" y="19.5" class="mono" font-size="10" font-weight="bold" fill="#8b949e" letter-spacing="1.2">DEDSEC_APP // <tspan fill="#e6e9ef">RESEARCH_SKILL_TREE</tspan></text>
+    <text x="904" y="19.5" class="mono" font-size="9.8" font-weight="bold" fill="#00d4ff" text-anchor="end">KEY_DATA: 16/16 UNLOCKED</text>
 
-    <!-- ==================== CIRCUIT TRACES FROM CENTER (460, 160) ==================== -->
-    <!-- Base dark wires -->
-    <g fill="none" stroke="#1e1e34" stroke-width="3">
-      <!-- Top-Left (Neural) -->
+    <!-- Base Dark Graphite Circuit Traces -->
+    <g fill="none" stroke="#1a1e29" stroke-width="2.5">
       <polyline points="460,160 364,92 364,74 316,74"/>
       <polyline points="364,92 364,110 316,110"/>
       <line x1="160" y1="74" x2="170" y2="74"/>
       <line x1="160" y1="110" x2="170" y2="110"/>
-      <!-- Bottom-Left (Vision) -->
+
       <polyline points="460,160 364,224 364,206 316,206"/>
       <polyline points="364,224 364,242 316,242"/>
       <line x1="160" y1="206" x2="170" y2="206"/>
       <line x1="160" y1="242" x2="170" y2="242"/>
-      <!-- Top-Right (Data Recon) -->
+
       <polyline points="460,160 556,92 556,74 604,74"/>
       <polyline points="556,92 556,110 604,110"/>
       <line x1="748" y1="74" x2="758" y2="74"/>
       <line x1="748" y1="110" x2="758" y2="110"/>
-      <!-- Bottom-Right (Deploy Ops) -->
+
       <polyline points="460,160 556,224 556,206 604,206"/>
       <polyline points="556,224 556,242 604,242"/>
       <line x1="748" y1="206" x2="758" y2="206"/>
       <line x1="748" y1="242" x2="758" y2="242"/>
     </g>
 
-    <!-- Animated Glowing Data Flow Wires -->
-    <g fill="none" stroke-width="2.2" class="flow-line">
-      <polyline points="460,160 364,92 364,74 316,74" stroke="#ff0055"/>
-      <polyline points="460,160 364,92 364,110 316,110" stroke="#ff0055"/>
-      <polyline points="460,160 364,224 364,206 316,206" stroke="#00f0ff"/>
-      <polyline points="460,160 364,224 364,242 316,242" stroke="#00f0ff"/>
-      <polyline points="460,160 556,92 556,74 604,74" stroke="#39ff14"/>
-      <polyline points="460,160 556,92 556,110 604,110" stroke="#39ff14"/>
-      <polyline points="460,160 556,224 556,206 604,206" stroke="#ffe600"/>
-      <polyline points="460,160 556,224 556,242 604,242" stroke="#ffe600"/>
+    <!-- Restrained Animated Ice-Cyan & Silver Data Pulses -->
+    <g fill="none" stroke-width="1.8" class="flow-line">
+      <polyline points="460,160 364,92 364,74 316,74" stroke="#00d4ff" opacity="0.85"/>
+      <polyline points="460,160 364,92 364,110 316,110" stroke="#8b949e" opacity="0.65"/>
+      <polyline points="460,160 364,224 364,206 316,206" stroke="#00d4ff" opacity="0.85"/>
+      <polyline points="460,160 364,224 364,242 316,242" stroke="#8b949e" opacity="0.65"/>
+      <polyline points="460,160 556,92 556,74 604,74" stroke="#00d4ff" opacity="0.85"/>
+      <polyline points="460,160 556,92 556,110 604,110" stroke="#8b949e" opacity="0.65"/>
+      <polyline points="460,160 556,224 556,206 604,206" stroke="#d90429" opacity="0.75"/>
+      <polyline points="460,160 556,224 556,242 604,242" stroke="#8b949e" opacity="0.65"/>
     </g>
 
-    <!-- Solder-pad Node Connector Pins -->
+    <!-- Terminal Junction Pins -->
     <g>
-      <circle cx="316" cy="74" r="3.5" fill="#ff0055"/><circle cx="316" cy="110" r="3.5" fill="#ff0055"/>
-      <circle cx="316" cy="206" r="3.5" fill="#00f0ff"/><circle cx="316" cy="242" r="3.5" fill="#00f0ff"/>
-      <circle cx="604" cy="74" r="3.5" fill="#39ff14"/><circle cx="604" cy="110" r="3.5" fill="#39ff14"/>
-      <circle cx="604" cy="206" r="3.5" fill="#ffe600"/><circle cx="604" cy="242" r="3.5" fill="#ffe600"/>
+      <circle cx="316" cy="74" r="3" fill="#00d4ff"/><circle cx="316" cy="110" r="3" fill="#6e7681"/>
+      <circle cx="316" cy="206" r="3" fill="#00d4ff"/><circle cx="316" cy="242" r="3" fill="#6e7681"/>
+      <circle cx="604" cy="74" r="3" fill="#00d4ff"/><circle cx="604" cy="110" r="3" fill="#6e7681"/>
+      <circle cx="604" cy="206" r="3" fill="#d90429"/><circle cx="604" cy="242" r="3" fill="#6e7681"/>
     </g>
 
-    <!-- ==================== QUADRANT 1: NEURAL & GENERATIVE (TOP-LEFT, PINK) ==================== -->
-    <g transform="translate(18, 42)" class="node-blink">
-      <text x="0" y="10" class="mono" font-size="9.5" font-weight="bold" fill="#ff0055" letter-spacing="1">// BRANCH_01: NEURAL_CORE</text>
-      <rect x="0" y="18" width="142" height="28" rx="3" fill="#131322" stroke="#ff0055" stroke-width="1.5"/>
-      <text x="71" y="36" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">PyTorch</text>
+    <!-- QUADRANT 1: NEURAL_CORE -->
+    <g transform="translate(18, 42)">
+      <text x="0" y="10" class="mono" font-size="9.5" font-weight="bold" fill="#8b949e" letter-spacing="1">// BRANCH_01: <tspan fill="#e6e9ef">NEURAL_CORE</tspan></text>
+      <rect x="0" y="18" width="142" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="71" y="36" class="mono" font-size="10.8" font-weight="bold" fill="#e6e9ef" text-anchor="middle">PyTorch</text>
 
-      <rect x="152" y="18" width="146" height="28" rx="3" fill="#131322" stroke="#ff0055" stroke-width="1.5"/>
-      <text x="225" y="36" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">Diffusers / CNet</text>
+      <rect x="152" y="18" width="146" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="225" y="36" class="mono" font-size="10.8" font-weight="bold" fill="#e6e9ef" text-anchor="middle">Diffusers / CNet</text>
 
-      <rect x="0" y="54" width="142" height="28" rx="3" fill="#131322" stroke="#ff0055" stroke-width="1.5"/>
-      <text x="71" y="72" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">TensorFlow</text>
+      <rect x="0" y="54" width="142" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="71" y="72" class="mono" font-size="10.8" font-weight="bold" fill="#cfd5df" text-anchor="middle">TensorFlow</text>
 
-      <rect x="152" y="54" width="146" height="28" rx="3" fill="#131322" stroke="#ff0055" stroke-width="1.5"/>
-      <text x="225" y="72" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">Hugging Face</text>
+      <rect x="152" y="54" width="146" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="225" y="72" class="mono" font-size="10.8" font-weight="bold" fill="#cfd5df" text-anchor="middle">Hugging Face</text>
     </g>
 
-    <!-- ==================== QUADRANT 2: VISION & 3D IMAGING (BOTTOM-LEFT, CYAN) ==================== -->
-    <g transform="translate(18, 174)" class="node-blink">
-      <text x="0" y="10" class="mono" font-size="9.5" font-weight="bold" fill="#00f0ff" letter-spacing="1">// BRANCH_02: VISION_HACK</text>
-      <rect x="0" y="18" width="142" height="28" rx="3" fill="#131322" stroke="#00f0ff" stroke-width="1.5"/>
-      <text x="71" y="36" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">OpenCV</text>
+    <!-- QUADRANT 2: VISION_HACK -->
+    <g transform="translate(18, 174)">
+      <text x="0" y="10" class="mono" font-size="9.5" font-weight="bold" fill="#8b949e" letter-spacing="1">// BRANCH_02: <tspan fill="#e6e9ef">VISION_HACK</tspan></text>
+      <rect x="0" y="18" width="142" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="71" y="36" class="mono" font-size="10.8" font-weight="bold" fill="#e6e9ef" text-anchor="middle">OpenCV</text>
 
-      <rect x="152" y="18" width="146" height="28" rx="3" fill="#131322" stroke="#00f0ff" stroke-width="1.5"/>
-      <text x="225" y="36" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">3D MRI / DICOM</text>
+      <rect x="152" y="18" width="146" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="225" y="36" class="mono" font-size="10.8" font-weight="bold" fill="#e6e9ef" text-anchor="middle">3D MRI / MONAI</text>
 
-      <rect x="0" y="54" width="142" height="28" rx="3" fill="#131322" stroke="#00f0ff" stroke-width="1.5"/>
-      <text x="71" y="72" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">CNN &amp; ViT</text>
+      <rect x="0" y="54" width="142" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="71" y="72" class="mono" font-size="10.8" font-weight="bold" fill="#cfd5df" text-anchor="middle">CNN / Brain GCNN</text>
 
-      <rect x="152" y="54" width="146" height="28" rx="3" fill="#131322" stroke="#00f0ff" stroke-width="1.5"/>
-      <text x="225" y="72" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">Inpainting</text>
+      <rect x="152" y="54" width="146" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="225" y="72" class="mono" font-size="10.8" font-weight="bold" fill="#cfd5df" text-anchor="middle">Inpainting</text>
     </g>
 
-    <!-- ==================== QUADRANT 3: DATA RECON & STATS (TOP-RIGHT, GREEN) ==================== -->
-    <g transform="translate(604, 42)" class="node-blink">
-      <text x="298" y="10" class="mono" font-size="9.5" font-weight="bold" fill="#39ff14" text-anchor="end" letter-spacing="1">// BRANCH_03: DATA_RECON</text>
-      <rect x="0" y="18" width="144" height="28" rx="3" fill="#131322" stroke="#39ff14" stroke-width="1.5"/>
-      <text x="72" y="36" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">Python &amp; R</text>
+    <!-- QUADRANT 3: DATA_RECON -->
+    <g transform="translate(604, 42)">
+      <text x="298" y="10" class="mono" font-size="9.5" font-weight="bold" fill="#8b949e" text-anchor="end" letter-spacing="1">// BRANCH_03: <tspan fill="#e6e9ef">DATA_RECON</tspan></text>
+      <rect x="0" y="18" width="144" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="72" y="36" class="mono" font-size="10.8" font-weight="bold" fill="#e6e9ef" text-anchor="middle">Python &amp; R</text>
 
-      <rect x="154" y="18" width="144" height="28" rx="3" fill="#131322" stroke="#39ff14" stroke-width="1.5"/>
-      <text x="226" y="36" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">scikit-learn</text>
+      <rect x="154" y="18" width="144" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="226" y="36" class="mono" font-size="10.8" font-weight="bold" fill="#e6e9ef" text-anchor="middle">scikit-learn</text>
 
-      <rect x="0" y="54" width="144" height="28" rx="3" fill="#131322" stroke="#39ff14" stroke-width="1.5"/>
-      <text x="72" y="72" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">pandas / NumPy</text>
+      <rect x="0" y="54" width="144" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="72" y="72" class="mono" font-size="10.8" font-weight="bold" fill="#cfd5df" text-anchor="middle">pandas / NumPy</text>
 
-      <rect x="154" y="54" width="144" height="28" rx="3" fill="#131322" stroke="#39ff14" stroke-width="1.5"/>
-      <text x="226" y="72" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">Jupyter / EDA</text>
+      <rect x="154" y="54" width="144" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="226" y="72" class="mono" font-size="10.8" font-weight="bold" fill="#cfd5df" text-anchor="middle">Jupyter / EDA</text>
     </g>
 
-    <!-- ==================== QUADRANT 4: SYSTEMS & DEPLOY OPS (BOTTOM-RIGHT, YELLOW) ==================== -->
-    <g transform="translate(604, 174)" class="node-blink">
-      <text x="298" y="10" class="mono" font-size="9.5" font-weight="bold" fill="#ffe600" text-anchor="end" letter-spacing="1">// BRANCH_04: DEPLOY_OPS</text>
-      <rect x="0" y="18" width="144" height="28" rx="3" fill="#131322" stroke="#ffe600" stroke-width="1.5"/>
-      <text x="72" y="36" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">FastAPI</text>
+    <!-- QUADRANT 4: DEPLOY_OPS -->
+    <g transform="translate(604, 174)">
+      <text x="298" y="10" class="mono" font-size="9.5" font-weight="bold" fill="#8b949e" text-anchor="end" letter-spacing="1">// BRANCH_04: <tspan fill="#e6e9ef">DEPLOY_OPS</tspan></text>
+      <rect x="0" y="18" width="144" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="72" y="36" class="mono" font-size="10.8" font-weight="bold" fill="#e6e9ef" text-anchor="middle">FastAPI</text>
 
-      <rect x="154" y="18" width="144" height="28" rx="3" fill="#131322" stroke="#ffe600" stroke-width="1.5"/>
-      <text x="226" y="36" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">SQL / RDBMS</text>
+      <rect x="154" y="18" width="144" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="226" y="36" class="mono" font-size="10.8" font-weight="bold" fill="#e6e9ef" text-anchor="middle">SQL / RDBMS</text>
 
-      <rect x="0" y="54" width="144" height="28" rx="3" fill="#131322" stroke="#ffe600" stroke-width="1.5"/>
-      <text x="72" y="72" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">Java</text>
+      <rect x="0" y="54" width="144" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="72" y="72" class="mono" font-size="10.8" font-weight="bold" fill="#cfd5df" text-anchor="middle">Java</text>
 
-      <rect x="154" y="54" width="144" height="28" rx="3" fill="#131322" stroke="#ffe600" stroke-width="1.5"/>
-      <text x="226" y="72" class="mono" font-size="11" font-weight="bold" fill="#f4f4f8" text-anchor="middle">Git &amp; Linux</text>
+      <rect x="154" y="54" width="144" height="28" rx="3" fill="#0e1017" stroke="#282f40" stroke-width="1.2"/>
+      <text x="226" y="72" class="mono" font-size="10.8" font-weight="bold" fill="#cfd5df" text-anchor="middle">Git &amp; Linux</text>
     </g>
 
-    <!-- ==================== CENTRAL DEDSEC HEX CORE ==================== -->
+    <!-- CENTRAL DEDSEC HEX CORE -->
     <g transform="translate(460, 160)">
-      <!-- Outer glowing hexagon -->
-      <polygon points="0,-54 48,-27 48,27 0,54 -48,27 -48,-27" fill="#0d0d1a" stroke="#ff0055" stroke-width="3" filter="url(#rt-glow)" class="core-pulse"/>
-      <!-- Inner cyan hexagon -->
-      <polygon points="0,-44 39,-22 39,22 0,44 -39,22 -39,-22" fill="#121224" stroke="#00f0ff" stroke-width="1.5"/>
-      <text x="0" y="-6" class="stencil" font-size="16" fill="#ffffff" text-anchor="middle" letter-spacing="1.5">DEDSEC</text>
-      <text x="0" y="11" class="mono" font-size="9.5" font-weight="bold" fill="#00f0ff" text-anchor="middle">NEMIKA</text>
-      <text x="0" y="25" class="mono" font-size="8.5" font-weight="bold" fill="#39ff14" text-anchor="middle">[CORE]</text>
+      <polygon points="0,-54 48,-27 48,27 0,54 -48,27 -48,-27" fill="#0a0b11" stroke="#00d4ff" stroke-width="2" filter="url(#rt-glow)" class="core-pulse"/>
+      <polygon points="0,-44 39,-22 39,22 0,44 -39,22 -39,-22" fill="#10131c" stroke="#2e364a" stroke-width="1.2"/>
+      <text x="0" y="-6" class="stencil" font-size="15.5" fill="#eef1f6" text-anchor="middle" letter-spacing="1.5">DEDSEC</text>
+      <text x="0" y="11" class="mono" font-size="9.5" font-weight="bold" fill="#00d4ff" text-anchor="middle">NEMIKA</text>
+      <text x="0" y="25" class="mono" font-size="8.5" font-weight="bold" fill="#8b949e" text-anchor="middle">[CORE]</text>
     </g>
 
-    <rect x="1" y="1" width="918" height="288" rx="6" fill="none" stroke="#24243a" stroke-width="1.5"/>
+    <rect x="1" y="1" width="918" height="288" rx="6" fill="none" stroke="#1f2430" stroke-width="1.5"/>
   </g>
 </svg>

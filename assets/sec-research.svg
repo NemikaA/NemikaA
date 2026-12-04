@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 68" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 64" width="100%" height="100%">
   <defs>
     <pattern id="ht-res" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
-      <circle cx="4" cy="4" r="1.8" fill="#00f0ff" opacity="0.28"/>
+      <circle cx="4" cy="4" r="1.5" fill="#ffffff" opacity="0.06"/>
     </pattern>
-    <pattern id="hz-res" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-      <rect width="16" height="16" fill="#39ff14"/>
-      <rect width="8" height="16" fill="#07070c"/>
+    <pattern id="hz-res" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="12" height="12" fill="#0b0c12"/>
+      <rect width="4" height="12" fill="#232836"/>
     </pattern>
   </defs>
   <style>
@@ -13,25 +13,17 @@
     .mono { font-family: 'Consolas', 'Lucida Console', 'Courier New', monospace; }
   </style>
 
-  <rect width="920" height="68" rx="4" fill="#07070c"/>
-  <polygon points="0,0 450,0 415,68 0,68" fill="url(#ht-res)"/>
+  <rect width="920" height="64" rx="4" fill="#06070a"/>
+  <polygon points="0,0 440,0 410,64 0,64" fill="url(#ht-res)"/>
 
-  <!-- Spray paint slash behind title -->
-  <polygon points="14,10 434,6 424,54 18,58" fill="#00f0ff"/>
-  <!-- Paint drips -->
-  <path d="M 66 56 L 66 65 A 2.5 2.5 0 1 0 71 65 L 71 56 Z" fill="#00f0ff"/>
-  <path d="M 310 53 L 310 64 A 2.5 2.5 0 1 0 315 64 L 315 53 Z" fill="#00f0ff"/>
+  <polygon points="14,10 426,8 418,52 18,54" fill="#181c26"/>
+  <rect x="14" y="10" width="4" height="44" fill="#00d4ff"/>
+  <text x="34" y="40" class="stencil" font-size="25" fill="#eef1f6" letter-spacing="3">02 // RESEARCH &amp; ARSENAL</text>
 
-  <!-- Offset black sticker plate -->
-  <polygon points="20,14 422,11 416,50 24,52" fill="#09090f"/>
-  <text x="36" y="41" class="stencil" font-size="26" fill="#ffe600" letter-spacing="3">02 // RESEARCH &amp; ARSENAL</text>
+  <line x1="440" y1="32" x2="626" y2="32" stroke="#2a3040" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="636" y="17" width="210" height="30" fill="#0d0f16" stroke="#293040" stroke-width="1.2"/>
+  <text x="741" y="36" class="mono" font-size="10" font-weight="bold" fill="#8b949e" text-anchor="middle" letter-spacing="1">NODES UNLOCKED :: <tspan fill="#e6e9ef">MAX</tspan></text>
 
-  <!-- Right side HUD line & tag -->
-  <line x1="444" y1="34" x2="625" y2="34" stroke="#ff0055" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6"/>
-  <rect x="634" y="18" width="212" height="32" fill="#10101c" stroke="#39ff14" stroke-width="1.5"/>
-  <text x="740" y="38" class="mono" font-size="10.5" font-weight="bold" fill="#39ff14" text-anchor="middle" letter-spacing="1">NODES UNLOCKED :: MAX</text>
-
-  <!-- Acid green hazard block -->
-  <rect x="858" y="18" width="48" height="32" fill="url(#hz-res)" stroke="#07070c" stroke-width="1.5"/>
-  <rect x="0" y="65" width="920" height="2" fill="#1e1e30"/>
+  <rect x="858" y="17" width="48" height="30" fill="url(#hz-res)" stroke="#232836" stroke-width="1.2"/>
+  <rect x="0" y="62" width="920" height="1.5" fill="#1d222e"/>
 </svg>
